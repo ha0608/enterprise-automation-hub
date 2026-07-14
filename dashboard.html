@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Automation Hub</title>
+    <!-- Tailwind CSS CDN for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for clean professional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans flex h-screen overflow-hidden">
+
+    <!-- SIDEBAR NAV -->
+    <aside class="w-64 bg-gray-800 border-r border-gray-700 hidden md:flex flex-col justify-between">
+        <div class="p-6">
+            <div class="flex items-center space-x-3 text-emerald-400 font-bold text-lg mb-8">
+                <i class="fa-solid fa-square-terminal text-2xl"></i>
+                <span>NexusCore AI</span>
+            </div>
+            <nav class="space-y-2">
+                <a href="#" class="flex items-center space-x-3 bg-gray-700 text-white px-4 py-2.5 rounded-lg text-sm font-medium transition">
+                    <i class="fa-solid fa-chart-pie w-5"></i> <span>Dashboard</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 text-gray-400 hover:bg-gray-700 hover:text-white px-4 py-2.5 rounded-lg text-sm font-medium transition">
+                    <i class="fa-solid fa-database w-5"></i> <span>API Integrations</span>
+                </a>
+                <a href="#" class="flex items-center space-x-3 text-gray-400 hover:bg-gray-700 hover:text-white px-4 py-2.5 rounded-lg text-sm font-medium transition">
+                    <i class="fa-solid fa-gears w-5"></i> <span>Automation Rules</span>
+                </a>
+            </nav>
+        </div>
+        <div class="p-4 border-t border-gray-700 flex items-center space-x-3">
+            <div class="w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-gray-900 font-bold text-sm">HM</div>
+            <div>
+                <p class="text-xs font-semibold">Harshit M.</p>
+                <p class="text-[10px] text-emerald-400">System Architect</p>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 flex flex-col overflow-y-auto bg-gray-950">
+        <!-- TOP NAVBAR -->
+        <header class="h-16 border-b border-gray-800 bg-gray-900 flex items-center justify-between px-6">
+            <h1 class="text-xl font-bold">System Overview</h1>
+            <div class="flex items-center space-x-4">
+                <span class="flex items-center space-x-2 bg-emerald-500/10 text-emerald-400 px-3 py-1 rounded-full text-xs font-medium border border-emerald-500/20">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>All Systems Operational</span>
+                </span>
+            </div>
+        </header>
+
+        <!-- DASHBOARD BODY -->
+        <div class="p-6 space-y-6 max-w-7xl w-full mx-auto">
+            
+            <!-- METRICS CARDS -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-gray-900 border border-gray-800 p-6 rounded-xl shadow-lg">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Total API Requests</p>
+                            <h3 class="text-2xl font-bold mt-2" id="api-count">14,820</h3>
+                        </div>
+                        <span class="p-3 bg-blue-500/10 text-blue-400 rounded-lg"><i class="fa-solid fa-cloud-arrow-down"></i></span>
+                    </div>
+                    <p class="text-xs text-emerald-400 mt-4 flex items-center"><i class="fa-solid fa-arrow-trend-up mr-1"></i> +12% vs yesterday</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-gray-900 border border-gray-800 p-6 rounded-xl shadow-lg">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Sync Success Rate</p>
+                            <h3 class="text-2xl font-bold mt-2">99.98%</h3>
+                        </div>
+                        <span class="p-3 bg-emerald-500/10 text-emerald-400 rounded-lg"><i class="fa-solid fa-circle-check"></i></span>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-4">Active data pipelines: 4</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-gray-900 border border-gray-800 p-6 rounded-xl shadow-lg sm:col-span-2 lg:col-span-1">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold">Automation Engine</p>
+                            <h3 class="text-2xl font-bold mt-2" id="jobs-run">342</h3>
+                        </div>
+                        <span class="p-3 bg-purple-500/10 text-purple-400 rounded-lg"><i class="fa-solid fa-bolt"></i></span>
+                    </div>
+                    <p class="text-xs text-purple-400 mt-4 flex items-center"><i class="fa-solid fa-clock mr-1"></i> Next interval in 4s</p>
+                </div>
+            </div>
+
+            <!-- LIVE AUTOMATION LOG ENGINE -->
+            <div class="bg-gray-900 border border-gray-800 rounded-xl shadow-lg overflow-hidden">
+                <div class="p-5 border-b border-gray-800 flex justify-between items-center bg-gray-900/50">
+                    <div>
+                        <h2 class="font-bold text-md">Live Background Automation Stream</h2>
+                        <p class="text-xs text-gray-400 mt-0.5">Real-time background workers execution logs</p>
+                    </div>
+                    <button class="text-xs bg-gray-800 hover:bg-gray-700 border border-gray-700 px-3 py-1.5 rounded-lg font-medium transition">
+                        Clear Logs
+                    </button>
+                </div>
+                <!-- Code-like Terminal Window -->
+                <div class="p-4 bg-black/40 font-mono text-xs overflow-x-auto h-72 space-y-2 flex flex-col-reverse overflow-y-auto" id="log-terminal">
+                    <!-- Logs will load here dynamically via script -->
+                    <div class="text-gray-500">[09:15:02] ENGINE: Initializing automation background workers...</div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- STEP 2 JAVASCRIPT: SIMULATOR LOGIC -->
+    <script>
+        const terminal = document.getElementById('log-terminal');
+        const apiCounter = document.getElementById('api-count');
+        const jobsCounter = document.getElementById('jobs-run');
+
+        let apiTotal = 14820;
+        let jobsRun = 342;
+
+        const logTemplates = [
+            { type: 'SUCCESS', msg: 'Inventory sync complete. 24 product SKUs updated across channels.' },
+            { type: 'INFO', msg: 'Polling market API for foreign exchange rates updates.' },
+            { type: 'SUCCESS', msg: 'Data parsing complete. Cleaned data mapped to application data layers.' },
+            { type: 'WARNING', msg: 'Rate-limit buffer approaching 75% capacity. Backoff system active.' },
+            { type: 'INFO', msg: 'Triggered cron task: Daily diagnostic reporting generated.' }
+        ];
+
+        function getTimestamp() {
+            const now = new Date();
+            return now.toTimeString().split(' ')[0];
+        }
+
+        function generateLiveLog() {
+            // Pick a random log type
+            const template = logTemplates[Math.floor(Math.random() * logTemplates.length)];
+            const time = getTimestamp();
+            
+            let logColor = 'text-blue-400';
+            if (template.type === 'SUCCESS') logColor = 'text-emerald-400';
+            if (template.type === 'WARNING') logColor = 'text-amber-400';
+
+            const logEntry = document.createElement('div');
+            logEntry.className = 'fade-in flex space-x-2 py-0.5 border-b border-white/5';
+            logEntry.innerHTML = `
+                <span class="text-gray-500">[${time}]</span>
+                <span class="${logColor} font-bold">[${template.type}]</span>
+                <span class="text-gray-300">${template.msg}</span>
+            `;
+
+            // Append log entry
+            terminal.insertBefore(logEntry, terminal.firstChild);
+
+            // Dynamically increment counters to mimic live updates
+            apiTotal += Math.floor(Math.random() * 5) + 1;
+            jobsRun += 1;
+            apiCounter.innerText = apiTotal.toLocaleString();
+            jobsCounter.innerText = jobsRun;
+
+            // Prevent terminal from getting endlessly long
+            if (terminal.children.length > 50) {
+                terminal.removeChild(terminal.lastChild);
+            }
+        }
+
+        // Generate a new log row every 3 to 5 seconds dynamically
+        setInterval(generateLiveLog, 3500);
+        // Fire initial one immediately
+        generateLiveLog();
+    </script>
+</body>
+</html>

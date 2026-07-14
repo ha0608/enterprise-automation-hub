@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusCore AI - Portal Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-950 text-gray-100 font-sans flex items-center justify-center min-h-screen p-4">
+
+    <!-- LOGIN CONTAINER -->
+    <div class="w-full max-w-md bg-gray-900 border border-gray-800 rounded-2xl shadow-2xl p-8 space-y-6">
+        
+        <!-- LOGO & HEADER -->
+        <div class="text-center space-y-2">
+            <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-2xl mb-2">
+                <i class="fa-solid fa-square-terminal"></i>
+            </div>
+            <h2 class="text-2xl font-bold tracking-tight">Access Control</h2>
+            <p class="text-xs text-gray-400">Enter your architect credentials to enter the hub.</p>
+        </div>
+
+        <!-- NOTIFICATION BANNER (HIDDEN BY DEFAULT) -->
+        <div id="error-banner" class="hidden bg-red-500/10 border border-red-500/20 text-red-400 p-3 rounded-lg text-xs flex items-center space-x-2">
+            <i class="fa-solid fa-circle-exclamation text-sm"></i>
+            <span id="error-msg">Invalid authentication credentials.</span>
+        </div>
+
+        <!-- FORM -->
+        <form id="login-form" class="space-y-4">
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Access Key / Email</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-500 text-sm">
+                        <i class="fa-solid fa-envelope"></i>
+                    </span>
+                    <input type="text" id="username" required value="admin@nexuscore.ai"
+                        class="w-full bg-gray-950 border border-gray-800 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500 text-gray-200 placeholder-gray-600 transition">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Security Token</label>
+                <div class="relative">
+                    <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-gray-500 text-sm">
+                        <i class="fa-solid fa-lock"></i>
+                    </span>
+                    <input type="password" id="password" required value="••••••••"
+                        class="w-full bg-gray-950 border border-gray-800 rounded-lg pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500 text-gray-200 placeholder-gray-600 transition">
+                </div>
+            </div>
+
+            <div class="pt-2">
+                <button type="submit" 
+                    class="w-full bg-emerald-500 hover:bg-emerald-600 text-gray-950 font-semibold text-sm py-2.5 rounded-lg transition shadow-lg shadow-emerald-500/10 flex items-center justify-center space-x-2">
+                    <span>Initialize Session</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </button>
+            </div>
+        </form>
+
+        <!-- FOOTER INFO -->
+        <p class="text-center text-[10px] text-gray-500">
+            Protected by end-to-end node architecture. Unauthorized entry attempts logged.
+        </p>
+    </div>
+
+    <!-- ROUTING LOGIC -->
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const user = document.getElementById('username').value.trim();
+            const banner = document.getElementById('error-banner');
+            
+            // Basic frontend auth simulation for showcase purposes
+            if (user === 'admin@nexuscore.ai') {
+                // Route seamlessly to your dashboard page in the same folder
+                window.location.href = 'dashboard.html';
+            } else {
+                banner.classList.remove('hidden');
+            }
+        });
+    </script>
+</body>
+</html>
